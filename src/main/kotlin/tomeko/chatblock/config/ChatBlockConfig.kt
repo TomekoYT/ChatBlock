@@ -33,7 +33,6 @@ object ChatBlockConfig : Config(
         //initialize()
         //?} else {
         preload()
-        clearPropertyLabels()
         //?}
     }
 
@@ -65,7 +64,11 @@ object ChatBlockConfig : Config(
     var blockReceivingInfoMessage: Boolean = false
 
     //? if !forge {
-    @StringList(category = CATEGORY_BLOCK_RECEIVING)
+    @StringList(
+        title = "Block receiving following messages:",
+        description = "Block messages below from appearing in the chat (supports Java/Kotlin regex)",
+        category = CATEGORY_BLOCK_RECEIVING
+    )
     var messagesToBlockReceivingStringList: String = ""
     //?}
 
@@ -114,7 +117,11 @@ object ChatBlockConfig : Config(
     var blockSendingInfoMessage: Boolean = true
 
     //? if !forge {
-    @StringList(category = CATEGORY_BLOCK_SENDING)
+    @StringList(
+        title = "Block sending following words:",
+        description = "Block words below from being sent by yourself in chat",
+        category = CATEGORY_BLOCK_SENDING
+    )
     var wordsToBlockSendingStringList: String = ""
     //?}
 
@@ -206,87 +213,5 @@ object ChatBlockConfig : Config(
 
         super.save()
     }
-    *///?} else {
-    private fun clearPropertyLabels() {
-        try {
-            var clazz: Class<*>? = this.javaClass
-            while (clazz != null) {
-                for (field in clazz.declaredFields) {
-                    runCatching {
-                        field.isAccessible = true
-                        val value = field.get(this)
-                        if (value != null) scanAndClean(value)
-                    }
-                }
-                clazz = clazz.superclass
-            }
-        } catch (_: Throwable) {
-        }
-    }
-
-    private fun scanAndClean(obj: Any) {
-        val objClass = obj.javaClass
-        val name = objClass.name
-
-        if (obj is Map<*, *>) {
-            obj.values.forEach { if (it != null) scanAndClean(it) }
-            return
-        }
-        if (obj is Collection<*>) {
-            obj.forEach { if (it != null) scanAndClean(it) }
-            return
-        }
-
-        if (name.contains("polyfrost")) {
-            runCatching {
-                var c: Class<*>? = objClass
-                var isTarget = false
-                while (c != null) {
-                    try {
-                        val idField = c.getDeclaredField("id")
-                        idField.isAccessible = true
-                        val id = idField.get(obj)?.toString()
-                        if (id == "messagesToBlockReceivingStringList" || id == "wordsToBlockSendingStringList") {
-                            isTarget = true
-                            break
-                        }
-                    } catch (_: Exception) {
-                    }
-                    c = c.superclass
-                }
-
-                if (isTarget) {
-                    var currentClass: Class<*>? = objClass
-                    while (currentClass != null) {
-                        for (fieldName in listOf("title", "name", "label", "description")) {
-                            try {
-                                val f = currentClass.getDeclaredField(fieldName)
-                                f.isAccessible = true
-                                f.set(obj, "")
-                            } catch (_: Exception) {
-                            }
-                        }
-                        currentClass = currentClass.superclass
-                    }
-                }
-
-                var scanClass: Class<*>? = objClass
-                while (scanClass != null) {
-                    for (field in scanClass.declaredFields) {
-                        if (java.lang.reflect.Modifier.isStatic(field.modifiers)) continue
-                        try {
-                            field.isAccessible = true
-                            val fieldVal = field.get(obj)
-                            if (fieldVal != null && fieldVal !== obj && !field.type.isPrimitive) {
-                                scanAndClean(fieldVal)
-                            }
-                        } catch (_: Exception) {
-                        }
-                    }
-                    scanClass = scanClass.superclass
-                }
-            }
-        }
-    }
-    //?}
+    *///?}
 }

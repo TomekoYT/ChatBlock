@@ -394,22 +394,10 @@ class StringListVisualizer : Visualizer {
         }
 
         Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-            val title =
-                if (prop.id == wordsToBlockSendingID) "Block sending following words:"
-                else "Block receiving following messages (supports Java/Kotlin regex):"
-
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
             ) {
-                Text(
-                    text = title,
-                    color = Color.White,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f)
-                )
-
                 Button(
                     onClick = { sortAlphabetically() },
                     colors = ButtonDefaults.buttonColors(backgroundColor = Color(0xFF607D8B))
