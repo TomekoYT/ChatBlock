@@ -24,6 +24,9 @@ object BlockSendingWords {
     }
 
     fun allowSending(message: String): Boolean {
+        //? if !forge
+        if (!ChatBlockConfig.enabled) return true
+
         if (message.isEmpty()) return true
 
         for (wordToBlock in ChatBlockConfig.wordsToBlockSending) {
