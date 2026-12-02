@@ -24,7 +24,10 @@ object BlockReceivingMessages {
     }
 
     private fun allowReceiving(component: Component?, fromActionBar: Boolean): Boolean {
-        if (fromActionBar || component == null) return true
+        //? if !forge
+        if (!ChatBlockConfig.enabled) return true
+
+        if (!fromActionBar || component == null) return true
 
         val message =
             //? if 1.8.9 {

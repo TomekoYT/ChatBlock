@@ -36,6 +36,11 @@ object ChatBlockConfig : Config(
         //?}
     }
 
+    //? if !forge {
+    @MasterToggle
+    var enabled: Boolean = true
+    //?}
+
     //? if forge {
     //@Exclude
     //?}
