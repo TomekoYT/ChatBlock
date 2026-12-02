@@ -28,3 +28,7 @@ Adds a filter list to block/hide sending and receiving custom spam chat messages
 
 - set words similarity in %
 - message informing about a block
+
+## Special Thanks
+
+- [Luna](https://github.com/lunaynx) - OneConfig mod toggle support
