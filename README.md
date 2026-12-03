@@ -31,4 +31,4 @@ Adds a filter list to block/hide sending and receiving custom spam chat messages
 
 ## Special Thanks
 
-- [Luna](https://github.com/lunaynx) - OneConfig mod toggle support
+- [Luna](https://github.com/lunaynx), [Wyvest](https://github.com/Wyvest) - OneConfig mod toggle support
