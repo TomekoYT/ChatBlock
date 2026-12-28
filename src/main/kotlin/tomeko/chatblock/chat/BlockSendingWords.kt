@@ -24,7 +24,6 @@ object BlockSendingWords {
     }
 
     fun allowSending(message: String): Boolean {
-        //? if !forge
         if (!ChatBlockConfig.enabled) return true
 
         if (message.isEmpty()) return true
@@ -49,13 +48,10 @@ object BlockSendingWords {
                                 )
                             )
                         )
-                        *///?} else if >= 26.2 {
+                        *///?} else {
                         Minecraft.getInstance().gui.hud.chat.addClientSystemMessage(
                             Component.literal(info).withStyle { it.withColor(ChatFormatting.RED) })
-                        //?} else {
-                        /*Minecraft.getInstance().gui.chat.addClientSystemMessage(
-                            Component.literal(info).withStyle { it.withColor(ChatFormatting.RED) })
-                        *///?}
+                        //?}
                     }
                     return false
                 }
@@ -68,7 +64,7 @@ object BlockSendingWords {
     private fun similarity(a: String, b: String): Float {
         if (a.isEmpty() && b.isEmpty()) return 1f
 
-        val (s1, s2) = if (a.length <= b.length) a to b else b to a
+        val [s1, s2] = if (a.length <= b.length) a to b else b to a
         var prev = IntArray(s1.length + 1) { it }
         var curr = IntArray(s1.length + 1)
 

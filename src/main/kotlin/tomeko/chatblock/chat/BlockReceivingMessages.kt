@@ -24,16 +24,15 @@ object BlockReceivingMessages {
     }
 
     private fun allowReceiving(component: Component?, fromActionBar: Boolean): Boolean {
-        //? if !forge
         if (!ChatBlockConfig.enabled) return true
 
         if (fromActionBar || component == null) return true
 
         val message =
-            //? if 1.8.9 {
-            //component.unformattedText.replace(Regex("§."), "")
-        //?} else {
-        component.string.replace(Regex("§."), "")
+        //? if 1.8.9 {
+        //component.unformattedText.replace(Regex("§."), "")
+            //?} else {
+            component.string.replace(Regex("§."), "")
         //?}
 
         for (messageToBlock in ChatBlockConfig.messagesToBlockReceiving) {
@@ -64,13 +63,10 @@ object BlockReceivingMessages {
                             )
                         )
                     )
-                    *///?} else if >= 26.2 {
+                    *///?} else {
                     Minecraft.getInstance().gui.hud.chat.addClientSystemMessage(
                         Component.literal(info).withStyle { it.withColor(ChatFormatting.RED) })
-                    //?} else {
-                    /*Minecraft.getInstance().gui.chat.addClientSystemMessage(
-                        Component.literal(info).withStyle { it.withColor(ChatFormatting.RED) })
-                    *///?}
+                    //?}
                 }
                 return false
             }
